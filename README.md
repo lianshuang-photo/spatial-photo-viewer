@@ -2,7 +2,7 @@
 
 基于 Gaussian Splatting 的 3D 空间照片查看器，通过手机陀螺仪控制相机产生视差效果，模拟 Apple Spatial Scene 体验。
 
-> PLY 模型文件可通过 [sharp-ply-generator](https://github.com/baotianyi/sharp-ply-generator) 从单张照片生成。
+> PLY 模型文件可通过 [sharp-ply-generator](https://github.com/lianshuang-photo/sharp-ply-generator) 从单张照片生成。
 
 ## 功能特性
 
@@ -10,7 +10,7 @@
 - **效果强度调节** — 单一滑块控制 3D 效果强度，自动计算 Scale（16→2）和相机 XY 范围（0.1→0.7），使用 1.5 次幂映射符合人眼感知。
 - **手动相机控制** — 2D 摇杆控制 XY 位置，鼠标滚轮/滑块控制 Z 轴深度。
 - **边缘处理** — 两种可切换模式：
-  - **动态裁剪** — 裁剪条根据 Scale 动态调整（100–105px），遮挡边缘瑕疵。
+  - **动态裁剪** — 裁剪条根据 Scale 动态调整，遮挡边缘瑕疵。
   - **FOV 补偿** — 自动调整相机 Z 轴靠近场景，补偿裁剪导致的画面损失。
 - **文件加载** — 通过文件选择器加载任意 `.ply` Gaussian Splat 文件。
 - **响应式 UI** — 简洁控制面板支持最小化，桌面端侧边栏布局，移动端底部抽屉。
@@ -63,11 +63,11 @@ openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 36
 
 - **仅移动相机位置** — 不使用 lookAt 或 rotation，只改变 position 才能产生正确的视差效果。
 - **非线性强度映射** — `Math.pow(intensity, 1.5)` 提供更自然的感知曲线。
-- **按需渲染** — 仅在相机更新时触发渲染，减少 GPU 负载和发热，但长时间使用还是会发热，需要注意。
+- **按需渲染** — 仅在相机更新时触发渲染，减少 GPU 负载和发热。
 
 ## 相关项目
 
-- [sharp-ply-generator](https://github.com/baotianyi/sharp-ply-generator) — 基于 Apple SHARP 模型，从单张照片生成 PLY 文件
+- [sharp-ply-generator](https://github.com/lianshuang-photo/sharp-ply-generator) — 基于 Apple SHARP 模型，从单张照片生成 PLY 文件
 
 ## License
 
