@@ -2,6 +2,8 @@
 
 基于 Gaussian Splatting 的 3D 空间照片查看器，通过手机陀螺仪控制相机产生视差效果，模拟 Apple Spatial Scene 体验。
 
+> PLY 模型文件可通过 [sharp-ply-generator](https://github.com/baotianyi/sharp-ply-generator) 从单张照片生成。
+
 ## 功能特性
 
 - **陀螺仪控制** — 倾斜手机即可产生自然的视差效果。支持 iOS DeviceOrientation API，灵敏度可调（0.5x–3x），easeOutCubic 平滑插值消除卡顿。
@@ -61,7 +63,11 @@ openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 36
 
 - **仅移动相机位置** — 不使用 lookAt 或 rotation，只改变 position 才能产生正确的视差效果。
 - **非线性强度映射** — `Math.pow(intensity, 1.5)` 提供更自然的感知曲线。
-- **按需渲染** — 仅在相机更新时触发渲染，减少 GPU 负载和发热。
+- **按需渲染** — 仅在相机更新时触发渲染，减少 GPU 负载和发热，但长时间使用还是会发热，需要注意。
+
+## 相关项目
+
+- [sharp-ply-generator](https://github.com/baotianyi/sharp-ply-generator) — 基于 Apple SHARP 模型，从单张照片生成 PLY 文件
 
 ## License
 

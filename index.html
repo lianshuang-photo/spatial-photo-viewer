@@ -553,6 +553,10 @@
 
     /* ── Mobile ── */
     @media (max-width: 767px) {
+      :root {
+        --bg: #000;
+      }
+
       .viewer-frame {
         /* frame 比屏幕大，crop bars 溢出到屏幕外 */
         /* 裁剪占 frame 每侧 ~16%，总 32%，所以 frame = 可见区 / 0.66 */
