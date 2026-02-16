@@ -553,6 +553,13 @@
 
     /* ── Mobile ── */
     @media (max-width: 767px) {
+      .viewer-frame {
+        /* frame 比屏幕大，crop bars 溢出到屏幕外 */
+        /* 裁剪占 frame 每侧 ~16%，总 32%，所以 frame = 可见区 / 0.66 */
+        width: calc(min(100vw, 100dvh * 3 / 4) / 0.66);
+        border-radius: 0;
+      }
+
       .panel {
         right: 0;
         left: 0;

@@ -38,6 +38,7 @@ const orbitZDisplay = document.getElementById('orbitZ');
 // 边缘处理
 const cropBars = document.querySelectorAll('.crop-bar');
 const edgeToggleBtns = document.querySelectorAll('.edge-toggle-btn');
+const viewerFrame = document.querySelector('.viewer-frame');
 
 // 状态变量
 let viewer = null;
@@ -340,9 +341,13 @@ function updateIntensity(intensity) {
 
 // 边缘处理
 function updateEdgeHandling() {
+  // 根据 frame 实际尺寸计算裁剪量（约 16% 的短边）
+  const frameW = viewerFrame.clientWidth || 500;
+  const baseCrop = Math.round(frameW * 0.16);
+
   if (edgeMode === 'crop') {
     // 动态裁剪：bars 随 scale 变化
-    const cropPx = Math.round(100 + 10 / currentScale);
+    const cropPx = Math.round(baseCrop + 10 / currentScale);
     cropBars.forEach(bar => {
       if (bar.classList.contains('crop-top') || bar.classList.contains('crop-bottom')) {
         bar.style.height = cropPx + 'px';
@@ -365,12 +370,12 @@ function updateEdgeHandling() {
     camPosZValue.textContent = camPos.z.toFixed(2);
     updateCamera();
   } else {
-    // FOV 模式：bars 100px，Z 轴自动靠近补偿
+    // FOV 模式：bars 固定比例，Z 轴自动靠近补偿
     cropBars.forEach(bar => {
       if (bar.classList.contains('crop-top') || bar.classList.contains('crop-bottom')) {
-        bar.style.height = '100px';
+        bar.style.height = baseCrop + 'px';
       } else {
-        bar.style.width = '100px';
+        bar.style.width = baseCrop + 'px';
       }
     });
     if (viewer?.camera && baseFOV) {
@@ -378,10 +383,8 @@ function updateEdgeHandling() {
       viewer.camera.updateProjectionMatrix();
     }
     if (savedCamPosZ === null) savedCamPosZ = camPos.z;
-    const vh = window.innerHeight;
-    const vw = window.innerWidth;
-    const frameH = Math.min(vw - 40, (vh - 40) * 3 / 4) * 4 / 3;
-    const cropFraction = 200 / frameH;
+    const frameH = viewerFrame.clientHeight || 667;
+    const cropFraction = (baseCrop * 2) / frameH;
     camPos.z = savedCamPosZ - cropFraction / currentScale * 10;
     camPosZSlider.value = camPos.z;
     camPosZValue.textContent = camPos.z.toFixed(2);
